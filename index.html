@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaaS Deployment | Assignment 6</title>
+    <style>
+        :root {
+            --aws-squid-ink: #232f3e;
+            --aws-smile-orange: #ff9900;
+            --aws-anchor-blue: #0073bb;
+            --success-green: #1d8102;
+            --bg-gradient: linear-gradient(135deg, #f1f4f8 0%, #d7dde8 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Amazon Ember', 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--aws-squid-ink);
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* The Orange Stripe at the top */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--aws-smile-orange);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #687078;
+            font-size: 0.95rem;
+        }
+
+        /* Success Pulse Badge */
+        .status-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background: #ebf5e9;
+            color: var(--success-green);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #c6e3c1;
+        }
+
+        .pulse-dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(29, 129, 2, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(29, 129, 2, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(29, 129, 2, 0); }
+        }
+
+        /* Lab Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #eaeded;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .label {
+            color: #687078;
+            font-weight: 500;
+        }
+
+        .value {
+            font-weight: 600;
+            color: var(--aws-squid-ink);
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #959ba1;
+        }
+
+        .aws-logo {
+            width: 40px;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <h1>AWS Amplify</h1>
+            <p>Cloud Computing Lab | PICT</p>
+        </div>
+
+        <div class="status-container">
+            <div class="badge">
+                <span class="pulse-dot"></span>
+                LIVE & DEPLOYED
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">Assignment:</span>
+                <span class="value">06 - PaaS</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Domain:</span>
+                <span class="value">TE-IT (LP-II)</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Provider:</span>
+                <span class="value">AWS Amplify</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Region:</span>
+                <span class="value">ap-south-1</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>Automated CI/CD via GitHub Actions</p>
+            <div style="font-weight: bold; margin-top: 10px; font-size: 1.1rem;">
+                <span style="color: #232f3e;">aws</span><span style="color: var(--aws-smile-orange);">▼</span>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
